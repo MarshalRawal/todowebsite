@@ -1,0 +1,470 @@
+<!-- TO WATCH -->
+<!-- npx tailwindcss -i ./styles.css -o ./output.css --watch -->
+<!-- npx tailwindcss -i ./styles.css -o ./output.css --watch -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="output.css" />
+  </head>
+
+  <body class="m-0">
+    <div class="flex w-full">
+      <div class="w-[22%] bg-gray-50 text-darkgray">
+        <div
+          class="w-full flex justify-between items-center pb-8 pl-4 pt-2 text-neutral-800"
+        >
+          <p class="inline">User</p>
+          <svg
+            class="inline mr-2 "
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m8 6v8h4V8z"
+            />
+          </svg>
+        </div>
+        <button
+          class="flex items-center text-orange-600 hover:bg-gray-200 w-full hover:rounded-md m-auto py-1.5 pl-4"
+          id = 'directAddTask'
+        >
+          <iconify-icon
+            icon="mdi:plus-circle"
+            style="font-size: 26px"
+            class=""
+          ></iconify-icon>
+          <p class="pl-2 text-[15px] font-semibold">Add Task</p>
+        </button>
+        <button
+          class="flex items-center hover:bg-gray-200 w-full hover:rounded-md m-auto py-1.5 pl-4  text-gray-500"
+        >
+          <svg
+            class="inline font-medium"
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5l-1.5 1.5l-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16A6.5 6.5 0 0 1 3 9.5A6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14S14 12 14 9.5S12 5 9.5 5"
+            />
+          </svg>
+          <p class="inline pl-2 text-[15px] font-medium ">Search</p>
+        </button>
+        <button
+          id="inbox-btn"
+          class="flex justify-between items-center hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-4 text-gray-500"
+        >
+          <div class="">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              class="inline  font-normal"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M19 15h-4a3 3 0 0 1-3 3a3 3 0 0 1-3-3H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"
+              />
+            </svg>
+            <p class="inline pl-2 text-[15px] font-medium" id="inbox-text1">Inbox</p>
+          </div>
+          <p class="text-xs pr-3" id="inbox-size-no"></p>
+        </button>
+        <button
+        id ="today"
+          class="flex items-center hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-4  text-gray-500"
+        >
+          <svg
+            class="inline"
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V8h14v1h2V5a2 2 0 0 0-2-2m2.7 10.35l-1 1l-2.05-2l1-1c.2-.21.54-.22.77 0l1.24 1.24c.19.2.19.52 0 .72M12 18.94l6.07-6.06l2.05 2L14.06 21H12z"
+            />
+          </svg>
+          <p class="inline pl-2 text-[15px] font-medium ">Today</p>
+        </button>
+        <button
+          class="flex items-center  text-gray-500 hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-4"
+        >
+          <svg
+            class="inline "
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M7 11h2v2H7zm14-6v14c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2M5 7h14V5H5zm14 12V9H5v10zm-4-6v-2h2v2zm-4 0v-2h2v2zm-4 2h2v2H7zm8 2v-2h2v2zm-4 0v-2h2v2z"
+            />
+          </svg>
+          <p class="inline pl-2 text-[15px] font-medium ">Upcoming</p>
+        </button>
+        <button
+          id="completed-btn"
+          class="flex items-center  text-gray-500 hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-4"
+        >
+          <svg
+            class="inline"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"
+            />
+          </svg>
+          <p class="inline pl-2 text-[15px] font-medium ">Completed</p>
+        </button>
+        <button
+          class="flex  text-gray-500 items-center hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-4"
+        >
+          <svg
+            class="inline"
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+          >
+            <path
+              fill="currentColor"
+              d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"
+            />
+          </svg>
+          <p class="inline pl-2 text-[15px] font-medium ">More</p>
+        </button>
+        <p class="pl-3 pt-8">My Projects</p>
+        <div class="pt-[20vh]">
+          <button
+            class="flex items-center  text-gray-500 hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z" />
+            </svg>
+            <p class="inline pl-2">Add a team</p>
+          </button>
+          <button
+            class="flex items-center hover:bg-gray-200 w-full hover:rounded-md mb-0.5 m-auto py-1.5 pl-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2a2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"
+              />
+            </svg>
+            <p class="inline pl-2">Help & resources</p>
+          </button>
+        </div>
+      </div>
+      <div class="w-[78%]">
+        <div class="flex flex-row justify-end gap-4 mr-4 mt-4">
+          <button class="flex items-center text-sm gap-2 text-gray-400">
+            <svg
+              class="inline text-gray-800"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="20"
+              viewBox="0 0 16 16"
+            >
+              <g fill="currentColor">
+                <path
+                  d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2z"
+                />
+                <path
+                  d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8m0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-1-5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0M4 8a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0m0 2.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0"
+                />
+              </g>
+            </svg>
+            List
+          </button>
+          <button>
+            <svg
+              class="inline"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+            >
+              <path
+                fill="currentColor"
+                d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4.414a1 1 0 0 0-.707.293L.854 15.146A.5.5 0 0 1 0 14.793zm3.5 1a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 2.5a.5.5 0 0 0 0 1h9a.5.5 0 0 0 0-1zm0 2.5a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"
+              />
+            </svg>
+          </button>
+          <button>
+            <svg
+              class="inline"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+            >
+              <path
+                fill="currentColor"
+                d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"
+              />
+            </svg>
+          </button>
+        </div>
+        <div id="saved-task" class="mx-auto w-[780px]">
+        </div>
+        <div
+          class="w-[780px] pb-2 mx-auto items-center group hidden"
+          id="add-another-task"
+        >
+          <button
+            class="w-full text-gray-800 text-xl pt-2 flex items-center gap-2 group group-hover:text-red-600"
+            id="add-another-task-btn"
+          >
+          <div class="w-4 h-4 flex justify-center  items-center   group-hover:border-2 group-hover:rounded-full group-hover:text-white  text-orange-600  group-hover:bg-orange-600 group-hover:border-orange-600">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              class="w-4 h-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            </div>
+           <p class="text-sm">Add Task</p>
+          </button>
+        </div>
+        <!-- this is the add task display -->
+        <div class="fixed inset-0 bg-black/50 z-50  justify-center items-center hidden" id="centeringAddTask">
+        <div
+          id="addtaskdisplay"
+          class="hidden w-4/5 border-2 px-2 mx-auto mt-5 rounded-md mb-2 bg-white"
+        >
+          <textarea
+            name=""
+            rows="1"
+            placeholder="Type your task..."
+            id=""
+            class="expandingInput w-full mt-2 text-md resize-none overflow-hidden focus:outline-none"
+          ></textarea>
+          <textarea
+            name=""
+            rows="1"
+            placeholder="Description"
+            id=""
+            class="expandingInput w-full text-sm resize-none overflow-hidden focus:outline-none"
+          ></textarea>
+          <div class="flex gap-2">
+            <button
+            class="border-2 text-gray-500 border-gray-100 text-sm gap-2 py-1 px-2 flex items-center hover:bg-gray-100 transition-all mt-2 hover:text-green-500 rounded-md"
+            >
+              <svg
+                class="inline"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z"
+                />
+              </svg>
+              Today
+              <svg
+                class="inline"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16px"
+                height="16px"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m3.59-13L12 10.59L8.41 7L7 8.41L10.59 12L7 15.59L8.41 17L12 13.41L15.59 17L17 15.59L13.41 12L17 8.41z"
+                />
+              </svg>
+            </button>
+            <button
+              class="border-2 rounded-md text-gray-500 border-gray-100 text-sm gap-2 py-1 px-2 flex items-center hover:bg-gray-100 transition-all mt-2 hover:text-gray-700"
+            >
+              <svg
+                class="inline"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16px"
+                height="16px"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M6 3a1 1 0 0 1 1 1v.88C8.06 4.44 9.5 4 11 4c3 0 3 2 5 2c3 0 4-2 4-2v8s-1 2-4 2s-3-2-5-2c-3 0-4 2-4 2v7H5V4a1 1 0 0 1 1-1"
+                />
+              </svg>
+              Priority
+            </button>
+            <button
+  
+              class="border-2 rounded-md text-gray-500 border-gray-100 text-sm gap-2 py-1 px-2 flex items-center hover:bg-gray-100 transition-all mt-2 hover:text-gray-700"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16px"
+                height="16px"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M12 20a7 7 0 0 1-7-7a7 7 0 0 1 7-7a7 7 0 0 1 7 7a7 7 0 0 1-7 7m0-16a9 9 0 0 0-9 9a9 9 0 0 0 9 9a9 9 0 0 0 9-9a9 9 0 0 0-9-9m.5 4H11v6l4.75 2.85l.75-1.23l-4-2.37zM7.88 3.39L6.6 1.86L2 5.71l1.29 1.53zM22 5.72l-4.6-3.86l-1.29 1.53l4.6 3.86z"
+                />
+              </svg>
+              Reminders
+            </button>
+            <button
+              class="border-2 rounded-md text-gray-500 border-gray-100 text-sm gap-2 py-1 px-2 flex items-center hover:bg-gray-100 transition-all mt-2 hover:text-gray-700"
+            >
+              <svg
+                class="inline"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M16 12a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-6 0a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"
+                />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="w-full border-t-2 mt-2 flex flex-row justify-between py-2"
+          >
+            <button
+              class="rounded-md text-gray-800 text-sm mr-2 py-1 px-2 flex items-center hover:bg-gray-200 transition-all hover:text-gray-700"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                class="inline text-gray-450"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M19 15h-4a3 3 0 0 1-3 3a3 3 0 0 1-3-3H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"
+                />
+              </svg>
+              <p class="inline pl-2 text-sm">Inbox</p>
+              <svg
+                class="inline"
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+              >
+                <path fill="currentColor" d="m7 10l5 5l5-5z" />
+              </svg>
+            </button>
+            <div class="flex flex-row">
+              <button
+                id="cancel"
+                class="border-2 rounded-md text-gray-800 bg-gray-100 text-sm border-gray-100 mr-2 py-1 px-2 flex items-center hover:bg-gray-200 transition-all hover:text-gray-700"
+              >
+                Cancel
+              </button>
+              <button
+                id="add-task"
+                class="border-2 rounded-md text-white bg-red-400 text-sm border-gray-100 mr-2 py-1 px-4 flex items-center hover:cursor-not-allowed transition-all"
+              >
+                Add task
+              </button>
+            </div>
+          </div>
+          <!-- <a class="flex items-center text-sm text-gray-400">
+          <svg
+           class="inline mr-3 text-orange-400"
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+          >
+            <path
+              fill="currentColor"
+              fill-rule="evenodd"
+              d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"
+            />
+          </svg>
+          Add task</a> -->
+        </div>
+      </div>
+        <div
+          class="flex flex-col items-center justify-center mt-4"
+          id="openaddtask"
+        >
+          <img src="assests\3dc6ba90009c03e1.png" width="230" alt="" />
+          <p class="text-md text-black text-md pt-2 font-semibold">
+            Capture now, plan later
+          </p>
+          <p class="text-center text-sm text-gray-500 pt-2">
+            Inbox is your go-to spot for quick task
+            <br />entry. Clear your mind now, organize<br />
+            when you’re ready
+          </p>
+          <button
+            class="mt-4 bg-red-500 py-2 px-2 flex items-center rounded-lg text-sm text-white"
+            id="open-add-task-display"
+          >
+            <svg
+              class="inline mr-3 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 16 16"
+            >
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"
+              />
+            </svg>
+            Add task
+          </button>
+        </div>
+        <div class="">
+          <div class="hidden completed-title mx-auto w-[780px]" href="">
+            <p class="text-3xl font-bold mt-5 mb-2">Activity:All projects</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class=""></div>
+    <script type="module" src="scripts/app.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  </body>
+</html>
